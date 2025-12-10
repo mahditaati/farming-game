@@ -50,3 +50,54 @@ bool Map::isWalkable(int row, int col) const
     int index = row * cols + col;
     return tiles[index].isWalkable();
 }
+void Map::addPlant(int row, int col, const Settings::PlantData &data)
+{
+    if (data.texturePrefix == "melon")
+    {
+        plants.emplace_back(
+            row, col, tileSize,
+            MELON_NORMAL,
+            MELON_WITHERED,
+            MELON_STAGES,
+            data.stageTime,
+            data.dryoutTime,
+            MELON_PERENNIAL,
+            data.profit);
+    }
+    else if (data.texturePrefix == "pumpkin")
+    {
+        plants.emplace_back(
+            row, col, tileSize,
+            PUMPKIN_NORMAL,
+            PUMPKIN_WITHERED,
+            PUMPKIN_STAGES,
+            data.stageTime,
+            data.dryoutTime,
+            PUMPKIN_PERENNIAL,
+            data.profit);
+    }
+    else if (data.texturePrefix == "pineapple")
+    {
+        plants.emplace_back(
+            row, col, tileSize,
+            PINEAPPLE_NORMAL,
+            PINEAPPLE_WITHERED,
+            PINEAPPLE_STAGES,
+            data.stageTime,
+            data.dryoutTime,
+            PINEAPPLE_PERENNIAL,
+            data.profit);
+    }
+    else if (data.texturePrefix == "wheat")
+    {
+        plants.emplace_back(
+            row, col, tileSize,
+            WHEAT_NORMAL,
+            WHEAT_WITHERED,
+            WHEAT_STAGES,
+            data.stageTime,
+            data.dryoutTime,
+            WHEAT_PERENNIAL,
+            data.profit);
+    }
+}
