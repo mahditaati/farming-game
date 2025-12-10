@@ -81,3 +81,97 @@ void Plant::updateSprite()
     float scaleFactor = tileSize / static_cast<float>(frameH);
     sprite.setScale(scaleFactor, scaleFactor);
 }
+void Plant::update(float dt)
+{
+    if (dead || ready)
+        return;
+
+    if (needsWater)
+    {
+        dryTimer += dt;
+        if (dryTimer >= dryoutTime)
+        {
+            dead = true;
+            updateSprite();
+        }
+        return;
+    }
+
+    timer += dt;
+
+    if (timer >= stageTime)
+    {
+        timer = 0.f;
+        stage++;
+
+        if (stage >= maxStages - 1)
+        {
+            ready = true;
+        }
+        else
+        {
+            needsWater = true;
+            dryTimer = 0.f;
+        }
+
+        updateSprite();
+    }
+}
+
+void Plant::water()
+{
+    if (dead || ready)
+        return;
+
+    needsWater = false;
+    dryTimer = 0.f;
+    timer = 0.f;
+}
+
+void Plant::kill()
+{
+    dead = true;
+    ready = false;
+    updateSprite();
+}
+
+bool Plant::isDead() const { return dead; }
+bool Plant::isReady() const { return ready; }
+bool Plant::isDrying() const { return needsWater; }
+
+int Plant::getRow() const { return row; }
+int Plant::getCol() const { return col; }
+
+int Plant::getProfit() const { return profit; }
+
+int Plant::harvest()
+{
+    if (!ready || dead)
+        return 0;
+
+    int value = profit;
+
+    if (perennial)
+    {
+        ready = false;
+        dead = false;
+        stage = 0;
+        needsWater = true;
+        timer = 0.f;
+        dryTimer = 0.f;
+        updateSprite();
+    }
+    else
+    {
+        dead = true;
+        ready = false;
+        updateSprite();
+    }
+
+    return value;
+}
+
+void Plant::draw(RenderWindow &window)
+{
+    window.draw(sprite);
+}
