@@ -60,3 +60,45 @@ void Player::handleInput(const Map &map, Keyboard::Key key)
         sprite.setPosition(col * tileSize, row * tileSize);
     }
 }
+void Player::draw(RenderWindow &window)
+{
+    window.draw(sprite);
+}
+
+int Player::getRow() const { return row; }
+int Player::getCol() const { return col; }
+
+void Player::setPosition(int r, int c)
+{
+    row = r;
+    col = c;
+    sprite.setPosition(col * tileSize, row * tileSize);
+}
+
+int Player::getCoins() const { return coins; }
+
+void Player::addCoins(int amount) { coins += amount; }
+
+bool Player::spendCoins(int amount)
+{
+    if (coins >= amount)
+    {
+        coins -= amount;
+        return true;
+    }
+    return false;
+}
+
+int Player::getWaterLeft() const { return waterLeft; }
+
+void Player::useWater()
+{
+    if (waterLeft > 0)
+        waterLeft--;
+}
+
+void Player::refillWater()
+{
+    waterLeft = maxWater;
+}
+
