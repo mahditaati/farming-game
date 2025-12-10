@@ -148,3 +148,115 @@ void Game::run()
         window.display();
     }
 }
+void Game::tryPlant()
+{
+    int r = player.getRow();
+    int c = player.getCol();
+
+    if (settings.map[r][c] != 'G')
+        return;
+
+    Plant *existing = map.getPlantAt(r, c);
+    if (existing != nullptr)
+        return;
+
+    int tool = toolbar.getSelected();
+    const Settings::PlantData *plantData = nullptr;
+
+    switch (tool)
+    {
+    case 2:
+        plantData = &settings.pumpkin;
+        break;
+    case 3:
+        plantData = &settings.melon;
+        break;
+    case 4:
+        plantData = &settings.pineapple;
+        break;
+    case 5:
+        plantData = &settings.wheat;
+        break;
+    default:
+        return;
+    }
+
+    if (!player.spendCoins(plantData->price))
+        return;
+
+    map.addPlant(r, c, *plantData);
+}
+
+void Game::tryWater()
+{
+    int tool = toolbar.getSelected();
+    if (tool != 1)
+        return;
+
+    if (player.getWaterLeft() <= 0)
+        return;
+
+    int r = player.getRow();
+    int c = player.getCol();
+
+    map.waterPlantAt(r, c);
+    player.useWater();
+}
+
+void Game::tryHarvest()
+{
+    int tool = toolbar.getSelected();
+
+    if (tool != 0)
+        return;
+
+    int r = player.getRow();
+    int c = player.getCol();
+
+    Plant *plant = map.getPlantAt(r, c);
+    if (!plant)
+        return;
+
+    if (plant->isDead())
+    {
+        map.removeDeadPlantAt(r, c);
+        return;
+    }
+
+    if (!plant->isReady())
+        return;
+
+    int value = plant->harvest();
+    if (value > 0)
+        player.addCoins(value);
+
+    hudPlantStatus.setString("Harvested +" + to_string(value));
+}
+
+void Game::tryRefillWater()
+{
+    int r = player.getRow();
+    int c = player.getCol();
+
+    int rows = settings.map.size();
+    int cols = settings.map[0].size();
+
+    auto isWater = [&](int rr, int cc)
+    {
+        if (rr < 0 || cc < 0 || rr >= rows || cc >= cols)
+            return false;
+        return settings.map[rr][cc] == 'P';
+    };
+
+    bool nearWater =
+        isWater(r - 1, c) ||
+        isWater(r + 1, c) ||
+        isWater(r, c - 1) ||
+        isWater(r, c + 1);
+
+    if (nearWater)
+    {
+        player.refillWater();
+        hudPlantStatus.setString("Water Refilled!");
+    }
+}
