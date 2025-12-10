@@ -101,3 +101,77 @@ void Map::addPlant(int row, int col, const Settings::PlantData &data)
             data.profit);
     }
 }
+int Map::getRows() const
+{
+    return rows;
+}
+
+int Map::getCols() const
+{
+    return cols;
+}
+
+bool Map::hasPlant(int row, int col) const
+{
+    for (const auto &plant : plants)
+    {
+        if (plant.getRow() == row && plant.getCol() == col)
+            return true;
+    }
+    return false;
+}
+
+int Map::harvestPlantAt(int row, int col)
+{
+    for (auto &plant : plants)
+    {
+        if (plant.getRow() == row && plant.getCol() == col)
+        {
+            if (plant.isReady())
+            {
+                return plant.harvest();
+            }
+        }
+    }
+    return 0;
+}
+
+void Map::waterPlantAt(int row, int col)
+{
+    for (auto &plant : plants)
+    {
+        if (plant.getRow() == row && plant.getCol() == col)
+        {
+            plant.water();
+            return;
+        }
+    }
+}
+
+Plant *Map::getPlantAt(int row, int col)
+{
+    for (auto &plant : plants)
+    {
+        if (plant.getRow() == row && plant.getCol() == col)
+        {
+            return &plant;
+        }
+    }
+    return nullptr;
+}
+
+bool Map::removeDeadPlantAt(int row, int col)
+{
+    for (size_t i = 0; i < plants.size(); i++)
+    {
+        if (plants[i].getRow() == row && plants[i].getCol() == col)
+        {
+            if (plants[i].isDead())
+            {
+                plants.erase(plants.begin() + i);
+                return true;
+            }
+        }
+    }
+    return false;
+}
