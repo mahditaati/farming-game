@@ -1,10 +1,7 @@
 #ifndef PLANT_HPP
 #define PLANT_HPP
 #include <SFML/Graphics.hpp>
-#include <string>
-
-using namespace sf;
-using namespace std;
+#include "settings.hpp"
 
 class Plant
 {
@@ -15,6 +12,7 @@ private:
 
     int stage;
     int maxStages;
+    int sheetFrames;
 
     float stageTime;
     float timer;
@@ -26,40 +24,34 @@ private:
     bool dead;
     bool ready;
     bool perennial;
+    bool regrowing;
 
     int profit;
 
-    Texture normalSheet;
-    Texture witheredTexture;
-    Sprite sprite;
+    const sf::Texture *sheet;
+    sf::Sprite sprite;
 
     void updateSprite();
+    int getFrame() const;
+    void drawTimer(sf::RenderWindow &window, const sf::Font &font);
 
 public:
-    Plant(int r, int c, float size,
-          const string &sheetFile,
-          const string &witheredFile,
-          int stages,
-          float stageTime,
-          float dryoutTime,
-          bool perennial,
-          int profit);
+    Plant(int r, int c, float size, sf::Vector2f position,
+          const sf::Texture &sheetTexture, const Settings::PlantData &data);
 
     void update(float dt);
-    void water();
-    void kill();
+    bool water();
 
     bool isDead() const;
     bool isReady() const;
     bool isDrying() const;
+    bool isPerennial() const;
 
     int getRow() const;
     int getCol() const;
 
-    int getProfit() const;
-
     int harvest();
 
-    void draw(RenderWindow &window);
+    void draw(sf::RenderWindow &window, const sf::Font &font);
 };
 #endif

@@ -1,42 +1,32 @@
 #include "Player.hpp"
 #include "Constants.hpp"
-
 #include <iostream>
 
 using namespace sf;
+using namespace std;
 
-Player::Player(float size, int startRow, int startCol)
-    : row(startRow), col(startCol), tileSize(size)
+Player::Player(float size, float top, const Settings &settings)
+    : row(settings.playerStartRow), col(settings.playerStartCol), tileSize(size), offsetY(top),
+      coins(settings.INITIAL_COINS), waterLeft(0), maxWater(settings.waterCapacity)
 {
     if (!texture.loadFromFile(MAIN_CHARACTER))
-        std::cout << "FAILED TO LOAD CHARACTER SPRITE\n";
+        cerr << "FAILED TO LOAD: " << MAIN_CHARACTER << endl;
 
     sprite.setTexture(texture);
 
-    int fullW = texture.getSize().x;
-    int fullH = texture.getSize().y;
+    int frameW = texture.getSize().x / CHARACTER_SHEET_SIZE;
+    int frameH = texture.getSize().y / CHARACTER_SHEET_SIZE;
+    sprite.setTextureRect(IntRect(0, 0, frameW, frameH));
 
-    int frameW = fullW / 4;
-    int frameH = fullH / 4;
+    float scale = tileSize / frameH;
+    sprite.setScale(scale, scale);
+    sprite.setOrigin(frameW / 2.f, 0);
+    updatePosition();
+}
 
-    int frameX = 0;
-    int frameY = 0;
-
-    sprite.setTextureRect(IntRect(
-        frameX * frameW,
-        frameY * frameH,
-        frameW,
-        frameH));
-
-    float scaleX = tileSize / frameW;
-    float scaleY = tileSize / frameH;
-    sprite.setScale(scaleX, scaleY);
-
-    sprite.setPosition(col * tileSize, row * tileSize);
-
-    coins = 50;
-    waterLeft = 5;
-    maxWater = 5;
+void Player::updatePosition()
+{
+    sprite.setPosition(col * tileSize + tileSize / 2, offsetY + row * tileSize);
 }
 
 void Player::handleInput(const Map &map, Keyboard::Key key)
@@ -57,9 +47,10 @@ void Player::handleInput(const Map &map, Keyboard::Key key)
     {
         row = newRow;
         col = newCol;
-        sprite.setPosition(col * tileSize, row * tileSize);
+        updatePosition();
     }
 }
+
 void Player::draw(RenderWindow &window)
 {
     window.draw(sprite);
@@ -67,13 +58,6 @@ void Player::draw(RenderWindow &window)
 
 int Player::getRow() const { return row; }
 int Player::getCol() const { return col; }
-
-void Player::setPosition(int r, int c)
-{
-    row = r;
-    col = c;
-    sprite.setPosition(col * tileSize, row * tileSize);
-}
 
 int Player::getCoins() const { return coins; }
 
@@ -101,4 +85,3 @@ void Player::refillWater()
 {
     waterLeft = maxWater;
 }
-

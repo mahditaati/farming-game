@@ -3,31 +3,31 @@
 #include <SFML/Graphics.hpp>
 #include "Map.hpp"
 
-using namespace sf;
-
 class Player
 {
 private:
-    Sprite sprite;
-    Texture texture;
+    sf::Sprite sprite;
+    sf::Texture texture;
 
     int row;
     int col;
     float tileSize;
+    float offsetY;
 
     int coins;
     int waterLeft;
     int maxWater;
 
-public:
-    Player(float size, int startRow, int startCol);
+    void updatePosition();
 
-    void handleInput(const Map &map, Keyboard::Key key);
-    void draw(RenderWindow &window);
+public:
+    Player(float size, float top, const Settings &settings);
+
+    void handleInput(const Map &map, sf::Keyboard::Key key);
+    void draw(sf::RenderWindow &window);
 
     int getRow() const;
     int getCol() const;
-    void setPosition(int r, int c);
 
     int getCoins() const;
     void addCoins(int amount);

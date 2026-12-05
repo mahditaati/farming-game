@@ -1,22 +1,20 @@
 #ifndef TILE_HPP
 #define TILE_HPP
 #include <SFML/Graphics.hpp>
-using namespace sf;
-using namespace std;
 
 class Tile
 {
 private:
-    Sprite sprite;
-    Texture texture;
+    sf::Sprite sprite;
     char type;
     bool walkable;
     bool plantable;
 
 public:
-    Tile(float size, char t, float x, float y);
+    Tile(const sf::Texture &texture, float size, char t, float x, float y);
 
-    void draw(RenderWindow &window);
+    void draw(sf::RenderWindow &window);
+    char getType() const;
     bool isWalkable() const;
     bool isPlantable() const;
 };

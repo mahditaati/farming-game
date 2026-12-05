@@ -8,31 +8,39 @@
 #include "settings.hpp"
 #include "Toolbar.hpp"
 
-using namespace sf;
-using namespace std;
-
 class Game
 {
 private:
     Settings settings;
     float tileSize;
-    RenderWindow window;
+    sf::RenderWindow window;
+    sf::Font font;
     Map map;
     Player player;
     Toolbar toolbar;
 
-    Font font;
-    Text hudCoins;
-    Text hudWater;
-    Text hudPlantStatus;
+    sf::Text hudCoins;
+    sf::Text hudWater;
+    sf::Text hudTimer;
+    sf::Text hudPlantStatus;
+    std::string message;
 
-    void tryPlant();
-    void tryWater();
-    void tryHarvest();
+    sf::Clock gameClock;
     float timeLeft;
-    Text hudTimer;
     bool gameOver;
     bool gameWon;
+
+    void setupText(sf::Text &text, int size, sf::Color color, float x, float y);
+    void handleEvents();
+    void useTool(int key);
+    void update(float dt);
+    void updateHud();
+    void draw();
+    void drawEndScreen();
+
+    void tryPlant(const Settings::PlantData &plantData);
+    void tryWater();
+    void tryHarvest();
     void tryRefillWater();
 
 public:

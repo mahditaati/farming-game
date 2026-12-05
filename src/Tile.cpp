@@ -1,45 +1,19 @@
 #include "Tile.hpp"
 #include "Constants.hpp"
-#include <iostream>
 
-Tile::Tile(float size, char t, float x, float y)
+using namespace sf;
+using namespace std;
+
+Tile::Tile(const Texture &texture, float size, char t, float x, float y)
     : type(t), walkable(false), plantable(false)
 {
-    string file;
-
-    if (t == 'W')
-    {
-        file = SPRITE_WALL;
-        walkable = false;
-        plantable = false;
-    }
-    else if (t == 'P')
-    {
-        file = SPRITE_WATER;
-        walkable = false;
-        plantable = false;
-    }
-    else if (t == 'R')
-    {
-        file = SPRITE_PATH;
+    if (t == TILE_ROAD)
         walkable = true;
-        plantable = false;
-    }
-    else if (t == 'G')
+    else if (t == TILE_GRASS)
     {
-        file = SPRITE_GROUND;
         walkable = true;
         plantable = true;
     }
-    else
-    {
-        file = SPRITE_GROUND;
-        walkable = true;
-        plantable = false;
-    }
-
-    if (!texture.loadFromFile(file))
-        std::cout << "FAILED TO LOAD: " << file << std::endl;
 
     sprite.setTexture(texture);
     sprite.setPosition(x, y);
@@ -52,5 +26,6 @@ void Tile::draw(RenderWindow &window)
     window.draw(sprite);
 }
 
+char Tile::getType() const { return type; }
 bool Tile::isWalkable() const { return walkable; }
 bool Tile::isPlantable() const { return plantable; }

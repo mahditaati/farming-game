@@ -3,7 +3,6 @@
 
 #include <string>
 #include <vector>
-using namespace std;
 
 class Settings
 {
@@ -11,14 +10,15 @@ public:
     const unsigned int windowWidth = 1080;
     const unsigned int windowHeight = 720;
 
-    const int initialCoins = 50;
-    const int coinsTarget = 200;
-    const float totalTime = 120.0f;
+    const int INITIAL_COINS = 50;
+    const int TARGET_COINS = 300;
+    const float TOTAL_TIME = 180.0f;
 
     const int waterCapacity = 5;
-    const float dryoutDefault = 5.0f;
+    const int playerStartRow = 1;
+    const int playerStartCol = 1;
 
-    const vector<string> map = {
+    const std::vector<std::string> map = {
         "WWWWWWWWWWWWWWWW",
         "WGGGWPRRRRRGGGGW",
         "WGGGWRRRRRRRRGGW",
@@ -38,58 +38,63 @@ public:
     public:
         int price;
         int profit;
-        int stages;
+        int growthStages;
         float stageTime;
         float dryoutTime;
         bool perennial;
-        string texturePrefix;
+        std::string textureFile;
+        int sheetFrames;
 
-        PlantData(int price, int profit, int stages,
+        PlantData(int price, int profit, int growthStages,
                   float stageTime, float dryoutTime,
-                  bool perennial, const string &prefix)
-            : price(price), profit(profit), stages(stages),
+                  bool perennial, const std::string &textureFile, int sheetFrames)
+            : price(price), profit(profit), growthStages(growthStages),
               stageTime(stageTime), dryoutTime(dryoutTime),
-              perennial(perennial), texturePrefix(prefix) {}
+              perennial(perennial), textureFile(textureFile), sheetFrames(sheetFrames) {}
     };
 
     const PlantData wheat =
         PlantData(
             0,
-            5,
-            6,
-            2.0f,
-            5.0f,
+            8,
+            3,
+            3.0f,
+            8.0f,
             false,
-            "wheat");
+            "assets/sprites/wheat.png",
+            6);
 
     const PlantData melon =
         PlantData(
-            10,
-            20,
-            6,
-            3.0f,
-            5.0f,
+            15,
+            40,
+            4,
+            4.0f,
+            8.0f,
             false,
-            "melon");
+            "assets/sprites/melon.png",
+            6);
 
     const PlantData pumpkin =
         PlantData(
-            15,
-            30,
-            7,
-            3.5f,
+            20,
+            55,
+            4,
             5.0f,
+            10.0f,
             false,
-            "pumpkin");
+            "assets/sprites/pumpkin.png",
+            7);
 
     const PlantData pineapple =
         PlantData(
-            30,
             40,
-            8,
-            4.0f,
+            45,
+            5,
             5.0f,
+            10.0f,
             true,
-            "pineapple");
+            "assets/sprites/pineapple.png",
+            8);
 };
 #endif

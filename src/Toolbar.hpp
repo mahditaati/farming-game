@@ -2,25 +2,29 @@
 #define TOOLBAR_HPP
 #include <SFML/Graphics.hpp>
 #include <vector>
-
-using namespace sf;
-using namespace std;
+#include "settings.hpp"
 
 class Toolbar
 {
 private:
-    vector<Texture> textures;
-    vector<Sprite> icons;
+    std::vector<sf::Texture> textures;
+    std::vector<sf::Sprite> icons;
+    sf::Texture emptyCanTexture;
+    const sf::Font &font;
 
     size_t selected;
-    float iconSize;
-    float padding;
+    bool canIsFull;
+
+    void loadIcon(size_t index, const std::string &file);
+    void loadPlantIcon(size_t index, const Settings::PlantData &data);
+    void placeIcon(size_t index);
 
 public:
-    Toolbar();
+    Toolbar(const Settings &settings, const sf::Font &toolbarFont);
 
-    void handleKey(int key);
+    void select(int key);
     size_t getSelected() const;
-    void draw(RenderWindow &window);
+    void setWateringCanFull(bool full);
+    void draw(sf::RenderWindow &window);
 };
 #endif
