@@ -36,3 +36,8 @@
 
 # vscode
 .vscode
+
+# build
+build/
+farming-game
+.DS_Store

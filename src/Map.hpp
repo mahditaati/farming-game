@@ -3,7 +3,7 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 #include "Tile.hpp"
-#include "Settings.hpp"
+#include "settings.hpp"
 #include "Plant.hpp"
 
 using namespace sf;

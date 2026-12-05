@@ -5,7 +5,7 @@
 
 #include "Map.hpp"
 #include "Player.hpp"
-#include "Settings.hpp"
+#include "settings.hpp"
 #include "Toolbar.hpp"
 
 using namespace sf;

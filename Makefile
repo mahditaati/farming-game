@@ -1,21 +1,37 @@
 CXX = g++
-CXXFLAGS = -std=c++20 -Wextra
+CXXFLAGS = -std=c++20 -Wall -Wextra -O2
+LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system
 
-LDFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
+ifdef SFML_DIR
+CXXFLAGS += -I$(SFML_DIR)/include
+LDFLAGS += -L$(SFML_DIR)/lib -Wl,-rpath,$(SFML_DIR)/lib
+endif
 
 SRC_DIR = src
-SRC = $(wildcard $(SRC_DIR)/*.cpp)
-OBJ = $(SRC:.cpp=.o)
+BUILD_DIR = build
+TARGET = farming-game
 
-TARGET = SDV
+SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+OBJS = $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
+DEPS = $(OBJS:.o=.d)
 
 all: $(TARGET)
 
-$(TARGET): $(OBJ)
-	$(CXX) $(OBJ) -o $(TARGET) $(LDFLAGS)
+$(TARGET): $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(TARGET) $(LDFLAGS) $(LDLIBS)
 
-$(SRC_DIR)/%.o: $(SRC_DIR)/%.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+run: $(TARGET)
+	./$(TARGET)
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -rf $(BUILD_DIR) $(TARGET)
+
+-include $(DEPS)
+
+.PHONY: all run clean
